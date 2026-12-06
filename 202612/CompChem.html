@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>计算化学全景报告：从第一性原理到人工智能驱动的多尺度分子科学</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+  <!-- Chosen Palette: Warm Stone & Deep Teal-Amber Academic Harmony -->
+  <!-- Application Structure Plan: The SPA is organized into a sticky top navigation bar + Hero executive overview + 5 functional thematic modules (1. Methodological Ladder & Precision-Efficiency Explorer; 2. Multiscale Environment & Decoupled Software Architecture; 3. AI Foundation Models, Datasets & Long-Range Physics; 4. Industrial Applications & Error Boundaries; 5. Exascale Carbon Ledger & 4-Step Decision Assistant). Rather than rigidly mirroring linear prose, this dashboard layout enables non-linear, task-oriented exploration: users can filter electronic structure tiers, compare benchmark errors interactively, inspect dataset pathologies (+U mismatch), simulate solvent/free-energy error margins, and walk through an interactive 4-step workflow selector tailored to their chemical problem. -->
+  <!-- Visualization & Content Choices:
+    1. GMTKN55 WTMAD-2 & Electronic Structure Ladder -> Goal: Compare -> Interactive Horizontal Bar Chart (Chart.js Canvas) + Filterable Method Tier Cards -> Users filter by method class (SQM, DFT, Double-Hybrid, Local CC) to inspect WTMAD-2 accuracy vs. system scaling -> Canvas prevents SVG overhead and clearly highlights the 1 kcal/mol chemical accuracy threshold.
+    2. Multiscale Coupling & Software Stack -> Goal: Organize -> Interactive HTML/CSS/Tailwind Layer Matrix & Software Switcher -> Users click layers (QM Core, Polarizable MM, Continuum) or engines (ORCA 6.0, CP2K, ASH, ChemCompute) to inspect physical trade-offs -> Pure HTML/CSS grid avoids Mermaid/SVG while supporting rich detail drill-down.
+    3. AI Databases & uMLIP Physics -> Goal: Inform & Relationships -> Interactive Dataset Explorer Table + Grouped Bar Chart (Chart.js Canvas) comparing short-range vs. long-range (>6 Å) error & selective +U energy shifts -> Clearly visualizes uMLIP bottlenecks (0.47 vs. 4.49 kcal/mol distance error; 0.46 eV/atom +U mismatch).
+    4. Solvation & Binding Free Energy Boundaries -> Goal: Compare -> Interactive Grouped Bar Chart (Chart.js Canvas) comparing SMD/COSMO-RS neutral vs. ion errors and RBFE/ABFE/MM-GBSA drug discovery error ranges -> Helps practitioners see why ion solvation (8.92 kcal/mol) and scaffold hops break naive pipelines.
+    5. Exascale Carbon Ledger & 4-Step Decision Wizard -> Goal: Change & Inform -> Donut/Bar Chart (Chart.js Canvas) for Fugaku 7-year CO2e breakdown & BCG 2040 quantum abatement + Interactive 4-Step Protocol Builder -> Translates report recommendations into actionable step-by-step selections.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-stone-50/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-800 text-stone-50 font-bold text-sm">⚛</span>
+          <div>
+            <span class="font-bold text-stone-900 tracking-tight text-base sm:text-lg">计算化学全景交互报告</span>
+            <span class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">2024–2026 前沿综览</span>
+          </div>
+        </div>
+        <nav aria-label="主导航" class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
+          <a href="#sec-ladder" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-900 hover:bg-stone-200/70 transition">方法阶梯</a>
+          <a href="#sec-multiscale" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-900 hover:bg-stone-200/70 transition">多尺度与软件</a>
+          <a href="#sec-ai" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-900 hover:bg-stone-200/70 transition">AI 底座与势函数</a>
+          <a href="#sec-industry" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-900 hover:bg-stone-200/70 transition">产业精度边界</a>
+          <a href="#sec-sustainability" class="px-2.5 py-1.5 rounded-md text-stone-600 hover:text-teal-900 hover:bg-stone-200/70 transition">算力碳账本</a>
+          <a href="#sec-wizard" class="px-2.5 py-1.5 rounded-md bg-teal-800 text-stone-50 hover:bg-teal-700 transition">选型决策器</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-4">
+          <span>第一性原理 · 多尺度耦合 · 人工智能驱动分子科学</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight leading-tight mb-4">
+          计算化学全景报告：从第一性原理到人工智能驱动的多尺度分子科学
+        </h1>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+          计算化学以量子力学、统计力学和经典力学为基石，在 <strong>3N−6</strong>（非线性分子）维势能面（PES）上求解分子构象、反应能垒、光谱与材料性能。2024–2026 年间，局域耦合簇将“金标准”推向千原子量级，亿级第一性原理数据集（OMol25、OMat24）与通用机器学习势（uMLIP）正在重塑精度—效率权衡，而大语言模型科研智能体则加速了自动化闭环探索。本交互应用将报告核心定量基准、物理边界与选型路线转化为可交互探索的决策视图。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-medium text-stone-500 mb-1">“化学精度”核心标尺</div>
+          <div class="text-2xl font-bold text-teal-900">1 kcal/mol</div>
+          <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+            丁二烯总电子能约 100,000 kcal/mol，构象差仅 ~1 kcal/mol，相对精度堪比将足球场宽度测至<strong>毫米级</strong>。
+          </p>
+        </div>
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-medium text-stone-500 mb-1">局域耦合簇体系突破</div>
+          <div class="text-2xl font-bold text-teal-900">1,000 原子</div>
+          <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+            LNO-CCSD(T) 与 DLPNO-CCSD 突破正则 O(N⁷) 标度墙，常规单节点即可实现千原子级完全基组极限（CBS）计算。
+          </p>
+        </div>
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-medium text-stone-500 mb-1">亿级第一性原理底座</div>
+          <div class="text-2xl font-bold text-amber-800">&gt;1 亿次 DFT</div>
+          <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+            OMol25（耗资 66 亿 CPU 核时，ωB97M-V）与 OMat24（1.01 亿晶体结构）奠定通用原子模型训练基础。
+          </p>
+        </div>
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-medium text-stone-500 mb-1">认识论核心红线</div>
+          <div class="text-2xl font-bold text-stone-800">湿实验最终裁决</div>
+          <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+            警惕偶然误差抵消、选择性 +U 数据割裂与长程静电截断，避免模型脱离适用域陷入“连错都算不上”。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-ladder" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">模块一 · 核心理论基础与方法论阶梯</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">电子结构方法的精度—效率权衡与基准重塑</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          本模块整合了主族热化学、反应能垒与非共价相互作用综合基准库 <strong>GMTKN55</strong>（覆盖 55 个子基准、1,505 个相对能量项）的加权平均绝对偏差（<strong>WTMAD-2</strong>，单位 kcal/mol），以及 2024–2026 年间半经验紧束缚（g-xTB）、DFT 雅各布天梯、局域耦合簇（LNO/DLPNO）与多参考态（autoCAS、COF26）的关键突破。您可以通过下方筛选器切换视图，对比不同层级的精度、计算标度与适用禁忌。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-stone-50 rounded-xl border border-stone-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-stone-900 text-sm sm:text-base">GMTKN55 综合基准误差对比（WTMAD-2，越低越准）</h3>
+              <p class="text-xs text-stone-500">点击按钮切换查看全部方法或聚焦特定精度阶梯（单位：kcal/mol）</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="方法类别筛选">
+              <button type="button" data-ladder-filter="all" class="ladder-btn px-2.5 py-1 text-xs font-medium rounded-md bg-teal-800 text-white">全部代表方法</button>
+              <button type="button" data-ladder-filter="fast" class="ladder-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">半经验与低成本</button>
+              <button type="button" data-ladder-filter="high" class="ladder-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">杂化与双杂化精修</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="gmtknChart"></canvas>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between text-xs text-stone-500 border-t border-stone-200 pt-2.5 gap-2">
+            <span>📌 虚线参考：1.0 kcal/mol（化学精度目标）与 8–10 kcal/mol（稳健通用方法经验界限）</span>
+            <span class="text-amber-800 font-medium">注意：Bryenton &amp; Johnson (2025) 指出 WTMAD-2 存在子集权重失衡，已提出 WTMAD-4</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">六大方法支柱深度解析（点击卡片展开详情）</h3>
+            <span class="text-xs text-stone-500">交互查阅</span>
+          </div>
+          <div id="methodPillarList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 sm:p-5">
+        <h4 class="font-bold text-amber-950 text-sm flex items-center gap-2">
+          <span>⚡ 2024–2026 量子化学三项核心方法学跃迁</span>
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3 text-xs sm:text-sm text-stone-700">
+          <div class="bg-white/90 rounded-lg p-3.5 border border-amber-200/80">
+            <div class="font-bold text-teal-900 mb-1">1. g-xTB 紧束缚革新 (2025)</div>
+            <p class="leading-relaxed text-xs">
+              覆盖 Z = 1–103（含锕系），引入近似范围分离福克交换，将 WTMAD-2 从 GFN2-xTB 的 <strong>25.0</strong> 压降至 <strong>9.3 kcal/mol</strong>，计算开销仅增加约 30%；C–H/C–X 键解离能 MAE 降至 3.96 kcal/mol。<em>局限：早期版本缺解析梯度与隐式溶剂。</em>
+            </p>
+          </div>
+          <div class="bg-white/90 rounded-lg p-3.5 border border-amber-200/80">
+            <div class="font-bold text-teal-900 mb-1">2. LNO-CCSD(T) 抗静态相关优势</div>
+            <p class="leading-relaxed text-xs">
+              在有机金属基准 MOBH35 交叉检验中，当存在中等静态相关时 DLPNO-CCSD(T) 可能发生收敛崩溃，而 <strong>LNO-CCSD(T)</strong> 随截断收紧仍平滑收敛至正则 CCSD(T)，常规单节点可算千原子 CBS 极限。
+            </p>
+          </div>
+          <div class="bg-white/90 rounded-lg p-3.5 border border-amber-200/80">
+            <div class="font-bold text-teal-900 mb-1">3. autoCAS 与 COF26 多参考自动化</div>
+            <p class="leading-relaxed text-xs">
+              autoCAS 利用 DMRG 单轨道纠缠熵 Zs(1)（至 40e/40o）自动选取活性空间；2026 年 LLM 设计的顶上泛函 <strong>COF26</strong> 在 QUESTDB 激发态评测中以 <strong>0.1414 eV</strong> 平均 MUE 居首，SHARC v3.0 追踪飞秒锥形交叉动力学。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-multiscale" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">模块二 · 多尺度耦合与现代软件架构</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">环境嵌入物理进化与解耦式计算软件生态</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          真实化学过程发生于溶剂、蛋白活性口袋与表界面之中。本模块对比了从连续介质模型、静电嵌入到自洽<strong>极化嵌入（PE-QM/MM）</strong>及片断分子轨道法（FMO/MBE）的物理保真度，并解析 2024–2026 年四大核心软件平台如何打破“量子程序动物园”的接口壁垒。请点击架构层级或软件卡片进行探索。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 space-y-3">
+          <h3 class="font-bold text-stone-900 text-sm sm:text-base">多尺度分层嵌入架构图（点击层级查看物理机制与误差陷阱）</h3>
+          <div class="bg-stone-50 rounded-xl border border-stone-200 p-4 space-y-2.5">
+            <button type="button" data-layer="core" class="layer-card w-full text-left p-3.5 rounded-lg border-2 border-teal-700 bg-teal-50/70 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-teal-950 text-sm">第 1 层：高阶量子核心区 (QM Core)</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-teal-800 text-white">10–10² 原子 · 断键/激发中心</span>
+              </div>
+              <p class="text-xs text-stone-700 mt-1">LNO-CCSD(T) / CASSCF / ωB97M-V 描述电子重排、电荷转移与自旋交叉。</p>
+            </button>
+
+            <div class="text-center text-xs text-stone-400 font-semibold">↕ 双向自洽相互极化（诱导偶极 / 涨落电荷）</div>
+
+            <button type="button" data-layer="polar" class="layer-card w-full text-left p-3.5 rounded-lg border border-stone-300 bg-white hover:border-teal-600 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-stone-900 text-sm">第 2 层：极化嵌入与第一溶剂壳层 (PE-MM / Explicit)</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-900">10²–10⁴ 原子 · AMOEBA / FQFμ</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1">克服固定点电荷（EE-QM/MM）单向极化缺陷，消除光谱溶剂位移低估。</p>
+            </button>
+
+            <div class="text-center text-xs text-stone-400 font-semibold">↕ 片断展开 (FMO / MBE) 或弹性边界缓冲</div>
+
+            <button type="button" data-layer="macro" class="layer-card w-full text-left p-3.5 rounded-lg border border-stone-300 bg-white hover:border-teal-600 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-stone-900 text-sm">第 3 层：宏观蛋白骨架 / 晶格 / 连续介质 (MM / Continuum)</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-stone-200 text-stone-800">10⁴–10⁶+ 原子 · CHARMM / SMD</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1">提供长程构象熵与介电屏蔽，但带电离子体系须防范纯连续介质偏差。</p>
+            </button>
+          </div>
+          <div id="layerDetailBox" class="bg-stone-100 rounded-xl p-4 border border-stone-200 text-xs sm:text-sm text-stone-700 leading-relaxed"></div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">2024–2026 现代计算化学软件生态</h3>
+            <div class="flex gap-1.5" id="softwareTabs"></div>
+          </div>
+          <div id="softwareCardDisplay" class="bg-stone-50 rounded-xl border border-stone-200 p-5 min-h-[295px] flex flex-col justify-between"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-ai" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">模块三 · 人工智能革命：数据底座、神经网络势与科研智能体</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">亿级数据库隐患、uMLIP 长程物理短板与防幻觉智能体</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          通用机器学习原子间势（uMLIP）正在以高出 DFT 数个数量级的速度逼近训练级精度，但底层训练数据的<strong>“选择性 Hubbard +U 病理”</strong>、截断半径（~6 Å）外的长程静电缺失以及域偏移导致的“势能面软化”构成了生产部署的三重关卡。下方左侧图表量化了这些核心物理偏差，右侧表格支持筛选检索七大核心开放数据库，底部则呈现大语言模型（LLM）在分子三维生成与科研闭环中的最新突破。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-stone-50 rounded-xl border border-stone-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-stone-900 text-sm sm:text-base">AI 原子模型关键误差诊断（长程衰减 vs. 泛函跨度）</h3>
+              <p class="text-xs text-stone-500">切换视图观察 uMLIP 距离衰减与电子亲和能域反转现象</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-ai-chart="distance" class="ai-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-teal-800 text-white">短程 vs 长程误差</button>
+              <button type="button" data-ai-chart="ea" class="ai-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">电子亲和能/电位 MAE</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="aiPhysicsChart"></canvas>
+          </div>
+          <div id="aiChartCaption" class="mt-3 text-xs text-stone-600 bg-white p-3 rounded-lg border border-stone-200 leading-relaxed"></div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-stone-900 text-sm sm:text-base">核心第一性原理数据库与风险审计</h3>
+            <select id="dbDomainFilter" aria-label="数据库领域筛选" class="text-xs border border-stone-300 rounded-md px-2.5 py-1.5 bg-white text-stone-700 focus:outline-none focus:border-teal-700">
+              <option value="all">全部领域 (7 个库)</option>
+              <option value="molecule">分子与激发态 (OMol25 / QUESTDB / AIMdb)</option>
+              <option value="material">无机晶体材料 (OMat24 / MP / OQMD / AFLOW / MatPES)</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="min-w-full divide-y divide-stone-200 text-xs">
+              <thead class="bg-stone-100 text-stone-700 font-semibold">
+                <tr>
+                  <th class="px-3 py-2.5 text-left">数据库</th>
+                  <th class="px-3 py-2.5 text-left">规模与理论层级</th>
+                  <th class="px-3 py-2.5 text-left">核心价值与数据隐患</th>
+                </tr>
+              </thead>
+              <tbody id="dbTableBody" class="divide-y divide-stone-200 bg-white"></tbody>
+            </table>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-950 leading-relaxed">
+            <strong>⚠️ 警惕“选择性 Hubbard +U 病理”（2026 诊断）：</strong>Materials Project / OMat24 仅在晶胞含 O 或 F 时对过渡金属加 +U，导致 PBE+U 与 PBE 之间出现高达 <strong>0.46 eV/atom</strong>（每个 +U 原子 <strong>2.5 eV</strong>）的势能面断崖，波及 MACE-MP、CHGNet 与 eSEN-OAM。解决方案：转向统一 r²SCAN 数据集（MatPES）或总能对齐（TEA）。
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-bold text-teal-800 mb-1">三维分子生成语法 · GeomLlama (2026)</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Head-Gordon 团队证实具备平动/转动不变性的 <strong>Z-矩阵语法</strong>远胜笛卡尔坐标，可在 GEOM-Drugs（30–40 重原子）生成超越专用扩散/图模型的低能构象系综；仅混入 4% Alpaca 指令即可保留通用对话能力。
+          </p>
+        </div>
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-bold text-teal-800 mb-1">文献抽取与防幻觉 · AIMdb 协议</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Yaghi 团队评测 MOF 合成抽取显示 Claude 3 Opus 覆盖度最高（<strong>83.5%</strong>），Gemini 1.5 Pro 整体正确率最高（<strong>95.7%</strong>）。Rondinelli 组在 AIMdb 中强制推行<strong>“只抄录、不推断（copy, never infer）”</strong>协议与 DOI 审计，杜绝数值参数交叉污染。
+          </p>
+        </div>
+        <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+          <div class="text-xs font-bold text-teal-800 mb-1">多智能体科研闭环 · Co-Scientist &amp; Robin</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            2026 年 5 月 <em>Nature</em> 同期报道 Google Co-Scientist（2 天重现耗时 10 年的耐药机制并验证 AML 新用途）与 Robin（实验室内循环发现 dAMD 候选疗法），但自主系统在物理适用域核验上仍需人机协同把关。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-industry" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">模块四 · 核心产业应用与现实精度边界</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">制药自由能漏斗、自动化反应网络与能源材料机制</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          在药物先导优化中，结合自由能预测误差必须控制在 <strong>1 kcal/mol</strong> 以内才能有效指导合成排序。本模块通过交互式柱状图直观呈现水合自由能（中性 vs. 离子）及蛋白—配体结合自由能（RBFE/ABFE/MM-GBSA）的真实误差边界，并可通过标签页切换深入查看<strong>新药研发</strong>、<strong>催化反应网络</strong>与<strong>卤化物钙钛矿/腐蚀防护</strong>三大产业实战洞察。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-stone-50 rounded-xl border border-stone-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-stone-900 text-sm sm:text-base">凝聚相自由能与结合能预测误差边界（kcal/mol）</h3>
+              <p class="text-xs text-stone-500">切换查看 MNSol 溶剂化基准（中性 vs 离子）与药物结合自由能方法对比</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-ind-chart="solvation" class="ind-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-teal-800 text-white">水合自由能 (MNSol)</button>
+              <button type="button" data-ind-chart="binding" class="ind-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">药物结合能方法</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="industryErrorChart"></canvas>
+          </div>
+          <p id="indChartNote" class="mt-3 text-xs text-stone-600 bg-white p-3 rounded-lg border border-stone-200 leading-relaxed"></p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="产业应用领域切换">
+            <button type="button" data-domain-tab="pharma" class="domain-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-800 text-white">💊 创新药物发现</button>
+            <button type="button" data-domain-tab="catalysis" class="domain-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200">⚗️ 催化反应网络与酶工程</button>
+            <button type="button" data-domain-tab="materials" class="domain-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200">☀️ 钙钛矿与腐蚀防护</button>
+          </div>
+          <div id="domainPanelContent" class="bg-stone-50 rounded-xl border border-stone-200 p-5 space-y-3 min-h-[325px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-sustainability" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">模块五 · 百亿亿次算力、碳足迹账本与可持续计算化学</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">数字化学的隐含碳排放、GPU 能效跃迁与 2040 量子减排情景</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          “干实验”并非零碳排。OMol25 单库耗费 <strong>66 亿 CPU 核时</strong>，全球数据中心已占全球用电约 1.7%。本模块基于 2025 年超算全生命周期评价（LCA）与 BCG 2026 年量子减排预测模型，可视化超算运行与硬件制造的隐含碳账本，揭示“碳感知计算”的迫切性。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 bg-stone-50 rounded-xl border border-stone-200 p-4 sm:p-5">
+          <h3 class="font-bold text-stone-900 text-sm sm:text-base mb-1">日本“富岳”超算 7 年全生命周期碳排放构成</h3>
+          <p class="text-xs text-stone-500 mb-3">总排放 519,753 吨 CO₂e（运行耗电 1,713,600 MWh）</p>
+          <div class="chart-container" style="height: 270px;">
+            <canvas id="carbonChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+              <div class="text-xs font-semibold text-teal-800">GPU 异构加速红利</div>
+              <div class="text-xl font-bold text-stone-900 mt-1">10–100× 提速</div>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                TeraChem、QUICK、GPU4PySCF 等降低约 90% 算力成本（单张 A100 ≈ 600–1,000 CPU 核心）；GAMESS 在 Summit 4,608 张 V100 上扩展效率达 <strong>96%</strong>。
+              </p>
+            </div>
+            <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+              <div class="text-xs font-semibold text-amber-800">2030 减碳 55% 算力天花板</div>
+              <div class="text-xl font-bold text-stone-900 mt-1">仅 2.5× 增长空间</div>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                法国 Curie 超算单次硬件升级即增排 3,139.1 吨 CO₂e（几乎翻倍）。未来须延长硬件寿命、用 MLIP 替代冗余 DFT 并通过 CodeCarbon 监测能耗。
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-teal-900 text-stone-50 p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-200">2040 远期展望 · 容错量子计算减排杠杆 (BCG 2026 模型)</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-teal-800 text-teal-100">情景估算（非实测）</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+              预计至 2040 年全球部署 230–1,400 台全规模量子计算机自身碳排仅为 <strong>0.001–0.15 Gt CO₂e</strong>，而聚焦分子与材料模拟的 9 项核心脱碳应用（如将直接空气捕集成本从 600–1,000 美元/吨降至 ~100 美元/吨、绿氢/合成氨催化剂与电池）全面部署后年减排潜力达 <strong>3–7 Gt CO₂e</strong>（2040 年前保守兑现 10%–15%）。超导低温制冷能耗决定了量子与经典超算将长期混合协同共存。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-wizard" class="bg-white rounded-2xl border-2 border-teal-800/30 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">模块六 · 面向研究与工程实践的方法选型与风险控制决策器</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">四步计算化学实战路线定制器</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          根据您的具体化学体系特征（体系尺度、电子相关强度、环境与采样需求），从下方选择对应科研情景，系统将依据报告总结的“四步决策路线”即时生成推荐计算协议、关键诊断指标与避坑清单。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3" id="scenarioSelector">
+        <button type="button" data-scenario="organic" class="scenario-btn text-left p-4 rounded-xl border-2 border-teal-800 bg-teal-50/70 transition">
+          <div class="text-xs font-bold text-teal-800">情景 A · 常规有机/主族反应</div>
+          <div class="font-bold text-stone-900 text-sm mt-1">立体选择性与反应能垒精算</div>
+          <p class="text-xs text-stone-600 mt-1">10–150 原子 · 闭壳层单参考主导</p>
+        </button>
+        <button type="button" data-scenario="metal" class="scenario-btn text-left p-4 rounded-xl border border-stone-200 bg-stone-50 hover:border-teal-600 transition">
+          <div class="text-xs font-bold text-amber-800">情景 B · 过渡金属/双自由基</div>
+          <div class="font-bold text-stone-900 text-sm mt-1">强静态相关与自旋交叉催化</div>
+          <p class="text-xs text-stone-600 mt-1">d/f 区配合物 · 潜在多参考特征</p>
+        </button>
+        <button type="button" data-scenario="photo" class="scenario-btn text-left p-4 rounded-xl border border-stone-200 bg-stone-50 hover:border-teal-600 transition">
+          <div class="text-xs font-bold text-teal-800">情景 C · 激发态与超快光化学</div>
+          <div class="font-bold text-stone-900 text-sm mt-1">吸收光谱位移与锥形交叉失活</div>
+          <p class="text-xs text-stone-600 mt-1">飞秒非绝热动力学 / 电荷转移态</p>
+        </button>
+        <button type="button" data-scenario="bio" class="scenario-btn text-left p-4 rounded-xl border border-stone-200 bg-stone-50 hover:border-teal-600 transition">
+          <div class="text-xs font-bold text-amber-800">情景 D · 酶催化/凝聚相大分子</div>
+          <div class="font-bold text-stone-900 text-sm mt-1">离子溶剂化、pKa 与结合自由能</div>
+          <p class="text-xs text-stone-600 mt-1">10³–10⁵ 原子 · 强静电与长程效应</p>
+        </button>
+      </div>
+
+      <div id="scenarioOutput" class="bg-stone-50 rounded-xl border border-stone-200 p-5 sm:p-6"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-stone-100 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <div>基于《计算化学全景报告：从第一性原理到人工智能驱动的多尺度分子科学》构建</div>
+      <div>涵盖 2024–2026 核心基准（GMTKN55、OMol25、OMat24、QUESTDB、MNSol）与方法学演进</div>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const lines = [];
+      for (let i = 0; i < str.length; i += maxLen) {
+        lines.push(str.slice(i, i + maxLen));
+      }
+      return lines;
+    }
+
+    const gmtknDataset = [
+      { name: 'GFN2-xTB (半经验紧束缚)', val: 25.0, cat: 'fast', color: '#d97706', note: '极快预优化默认引擎，但缺 HF 交换与极小基组导致热化学偏差较大' },
+      { name: 'g-xTB (2025 新一代紧束缚)', val: 9.3, cat: 'fast', color: '#0d9488', note: '引入近似范围分离福克交换，压缩至稳健通用界限（8–10 kcal/mol）内，仅慢约 30%' },
+      { name: 'r²SCAN-3c (复合 meta-GGA)', val: 7.5, cat: 'fast', color: '#0f766e', note: '日常几何优化与振动频率“瑞士军刀”，兼具 GGA 速度与杂化精度' },
+      { name: 'ωB97M-V (范围分离杂化)', val: 3.3, cat: 'high', color: '#115e59', note: '第四阶泛函综合标杆，OMol25 亿级数据库采用的标准理论层级' },
+      { name: 'xrevDSD-PBEP86-D4 (双杂化)', val: 2.23, cat: 'high', color: '#134e4a', note: '极少经验参数第五阶双杂化泛函，结合 D4 电荷依赖色散校正' },
+      { name: 'ωB97M(2) (组合双杂化)', val: 2.19, cat: 'high', color: '#042f2e', note: '第五阶最高精度代表之一，误差逼近 1–2 kcal/mol 化学精度区' }
+    ];
+
+    const methodPillars = [
+      {
+        title: '1. 经典分子力学 (MM)',
+        tag: 'O(N)–O(N log N) · 10³–10⁶+ 原子',
+        summary: 'CHARMM、AMBER、OpenFF 等参数化力场，数秒内完成胆固醇优化，支撑微秒级生物大分子采样。',
+        detail: '优势：速度极快，适合蛋白构象系综与溶液动力学。核心禁忌：缺乏电子自由度，完全无法描述化学键断裂/形成、电荷转移及电子激发态。'
+      },
+      {
+        title: '2. 半经验量子力学 (SQM)',
+        tag: 'O(N²)–O(N³) · 10²–10³+ 原子',
+        summary: 'GFN2-xTB 联合 CREST/GOAT 统治构象搜索；2025 年 g-xTB 将 WTMAD-2 从 25.0 降至 9.3 kcal/mol。',
+        detail: '优势：覆盖 Z = 1–103（含锕系），g-xTB 在键解离能（MAE 3.96 kcal/mol）与蛋白—配体评分上超越部分 uMLIP。注意：早期 g-xTB 缺解析梯度与隐式溶剂。'
+      },
+      {
+        title: '3. 密度泛函理论 (DFT)',
+        tag: 'O(N³)–O(N⁵) · 10–10³ 原子',
+        summary: 'r²SCAN-3c 负责日常几何/频率，ωB97M-V 与双杂化负责单点精修；警惕 B3LYP 在酶催化中的局限。',
+        detail: '328 种泛函基准中 B3LYP-D3(BJ) 仅排第 77 位；固态 PBE/PBE+U 生成焓 MAE 为 0.096 eV/atom 但系统低估带隙。'
+      },
+      {
+        title: '4. 局域耦合簇 (Local CC)',
+        tag: '渐近线性 O(N) · 10²–10³ 原子',
+        summary: 'DLPNO-CCSD(T) 与 LNO-CCSD(T) 让单参考“金标准”（<1 kcal/mol）突破千原子完全基组极限（CBS）。',
+        detail: 'LNO-CCSD(T) 仅需常规单节点与 10–100 GB 内存即可算千原子 CBS，且在有机金属 MOBH35 中展现出显著优于 DLPNO 的抗中等静态相关稳健性。'
+      },
+      {
+        title: '5. 多参考态与 MC-PDFT',
+        tag: 'DMRG 多项式化 · 活性空间至 40e/40o',
+        summary: 'autoCAS 自动识别纠缠轨道；2026 年 LLM 设计的顶上泛函 COF26 激发态 MUE 仅 0.1414 eV。',
+        detail: '处理双自由基、断键、d/f 金属磁学及光化学锥形交叉的终极防线；配合 SHARC v3.0 可实时追踪飞秒级内转换与系间窜越。'
+      },
+      {
+        title: '6. 通用机器学习势 (uMLIP)',
+        tag: '线性 O(N) · 10²–10⁵+ 原子',
+        summary: 'MACE、eSEN、UMA 提速数个量级，ML/MM 在 DHFR 酶反应中实现亚 kcal/mol 精度与 500× 加速。',
+        detail: '须严防 6 Å 截断半径外的长程静电误差飙升（UMA-S-1.1 长程 MAE 增至 4.49 kcal/mol）、高能过渡态势能面软化及训练集 +U 不一致。'
+      }
+    ];
+
+    const layerDetails = {
+      core: '<strong>第 1 层（高阶量子核心区）详解：</strong>集中所有算力于电子密度剧烈重排的化学键断裂/形成中心或发色团。现代多层嵌入（如 ASH 框架）已支持将 <code>LNO-CCSD(T)/LMP2/DFT/MM</code> 四层嵌套，在 100 原子级核心区实现亚 kcal/mol 化学精度。',
+      polar: '<strong>第 2 层（极化嵌入 PE-QM/MM）详解：</strong>传统静电嵌入（EE-QM/MM）使用固定点电荷，忽略环境对 QM 电子云变化的反向响应，导致染料吸收光谱溶剂位移明显低估。引入诱导偶极（<strong>QM/AMOEBA</strong> 配合 Thole 阻尼）或涨落电荷/偶极（<strong>QM/FQFμ</strong>）实现双向自洽极化，大幅减小所需 QM 核心区尺寸。',
+      macro: '<strong>第 3 层（宏观环境与片断展开）详解：</strong>对于多肽与蛋白，片断分子轨道法（FMO2）误差约 1–3 kcal/mol，EFMO 可再提速 1.6–5 倍；但 John Herbert 团队警示多体展开（MBE）非黑箱——若忽略基组重叠误差（BSSE）平衡校正，盲目扩大片断反而可能引发误差非单调发散。'
+    };
+
+    const softwareData = [
+      {
+        id: 'orca',
+        name: 'ORCA 6.0',
+        role: '全能分子量子化学与光谱核心引擎',
+        highlights: [
+          '2024 年 7 月发布全新底层重写架构，内置 SHARK 高性能积分引擎与 LeanSCF',
+          '原生集成全局构象搜索 GOAT、显式溶剂放置工具 SOLVATOR 与自动对接 DOCKER',
+          '增强版 Compound 工作流脚本及 orca_2json 机器可读接口，学术界免费使用'
+        ],
+        useCase: '分子热力学、DLPNO-CCSD(T)、多参考态及复杂磁学/振动/电子光谱一站式精算。'
+      },
+      {
+        id: 'cp2k',
+        name: 'CP2K / Quickstep',
+        role: '凝聚态、固液界面与大规模周期性 AIMD 平台',
+        highlights: [
+          '混合高斯与平面波（GPW）及全电子 GAPW 方法，兼顾局域基组紧凑性与平面波高效静电',
+          '常规轨道变换（OT）高效处理 ~1,000 原子（20k–30k 基函数）液相/界面动力学',
+          'DBCSR 块稀疏矩阵驱动线性标度 O(N) SCF，超大体系稀疏净化模式可突破 10⁶ 原子'
+        ],
+        useCase: '电化学固液界面、多孔沸石催化、周期性线性标度 QM/MM 与 RI-MP2/RPA/GW。'
+      },
+      {
+        id: 'ash',
+        name: 'ASH (Python 解耦库)',
+        role: '任务与哈密顿量彻底解耦的多尺度编排引擎',
+        highlights: [
+          'Ragnar Bjornsson 开发（J. Comput. Chem. 2026），打破“量子程序动物园”接口壁垒',
+          '计算任务（优化、频率、OpenMM/PLUMED 元动力学）与底层引擎（ORCA/xTB/PySCF/CP2K/MLIP）解耦',
+          '内置 ORCA_CC_CBS_Theory 自动执行完全基组（CBS）与芯价相关（CPS）外推协议'
+        ],
+        useCase: '快速搭建 QM/MM、QM/ML、ML/MM、Δ-ML 与 ONIOM 复杂混合工作流。'
+      },
+      {
+        id: 'chemcompute',
+        name: 'ChemCompute',
+        role: '面向本科教育的免费云端计算化学科学网关',
+        highlights: [
+          'Mark Perri 团队维护，浏览器直接对接 GAMESS、Psi4、PySCF 与 NAMD',
+          '后台自动提交至国家级超算（XSEDE/Jetstream），消除软件安装与本地算力门槛',
+          '内置无障碍分子编辑器、报错自动翻译与预置实验课程，已支撑超 60,000 次课堂作业'
+        ],
+        useCase: '高校计算化学实验教学、入门机制演示与无硬件负担的快速原型验证。'
+      }
+    ];
+
+    const dbRecords = [
+      { name: 'OMol25 (Meta FAIR, 2025.05)', domain: 'molecule', scale: '>1 亿 DFT（8,300 万体系）· ωB97M-V/def2-TZVPD', risk: '耗资 66 亿 CPU 核时，覆盖 2–350 原子与多电荷/自旋；仍属单参考范畴，自由能基准待补齐。' },
+      { name: 'QUESTDB (Loos 组, 2025)', domain: 'molecule', scale: '近 1,500 个高精度激发态 · FCI/CC3/CCSDT/CASPT2', risk: '单/双/三/四重态及价层/里德堡/双激发权威基准（COF26 验证集）；体系原子数受限。' },
+      { name: 'AIMdb (Rondinelli 组, 2026.08)', domain: 'molecule', scale: 'LLM 文献抽取多参考库 · CASSCF/CASPT2', risk: '推行“只抄录、不推断”与 DOI 审计填补强相关空白；覆盖度受限于已发表文献规范度。' },
+      { name: 'OMat24 (Meta FAIR, 2024.10)', domain: 'material', scale: '1.01 亿晶体结构（323 万材料）· VASP PBE/PBE+U', risk: '含非平衡扰动结构；继承 MP 选择性 +U 势能面割裂隐患，且缺显式断键过渡态。' },
+      { name: 'Materials Project (2025–2026)', domain: 'material', scale: '178,627 + 74,052 GNoME 材料 · PBE/GGA+U/r²SCAN', risk: '超 60 万用户，MPtrj 含 150 万轨迹；仅含 O/F 时加 +U 导致 0.46 eV/atom 跨界跳跃。' },
+      { name: 'OQMD & AFLOW (2026 快照)', domain: 'material', scale: 'OQMD 140.7 万条目 / AFLOW 393 万条目 · PBE(+U)', risk: 'OQMD 生成焓 MAE 0.096 eV/atom；含大量假设原型装饰，GGA 低估带隙，AFLOW 限非商用。' },
+      { name: 'MatPES & LeMat-Traj (2025–2026)', domain: 'material', scale: 'MatPES 50.5 万（38.8 万 r²SCAN）/ LeMat >1.2 亿构型', risk: '通过统一 r²SCAN 与跨库标准化过滤消除泛函/赝势混杂；r²SCAN 体量仍小于历史 PBE。' }
+    ];
+
+    const domainPanels = {
+      pharma: {
+        title: '创新药物研发：分层漏斗与炼金术自由能边界',
+        bullets: [
+          '<strong>1 kcal/mol 工业铁律：</strong>先导优化阶段结合自由能误差须控制在 1 kcal/mol 内，否则难以可靠指导昂贵有机合成排序。',
+          '<strong>RBFE/FEP+ 最佳域与失效红线：</strong>在参数完善的同系物系列中误差约 0.8–1.2 kcal/mol（需 100–200 ns GPU 采样），但遇到超过 6 个重原子变更、环系尺寸突变、净电荷变化或蛋白大构象重排时精度急剧恶化。',
+          '<strong>破局工作流：</strong>采用“主动学习 + 少量 FEP+ 代理模型”筛选百万虚拟库；骨架跃迁转向绝对结合自由能（ABFE，误差 ~1.0–2.0 kcal/mol，500+ ns GPU）或 δ-ML 校正，辅以 FMO-MP2 残基相互作用分解（IFIE）精修药效团。'
+        ]
+      },
+      catalysis: {
+        title: '催化反应网络自动化与工况动态表界面',
+        bullets: [
+          '<strong>盲搜未知反应通道：</strong>GRRM/AFIR（人工力诱导反应，曾揭示 Passerini 反应实为四组分机理）、Chemoton (SCINE) 与 AutoMeKin 正在取代人工猜测机理。',
+          '<strong>3d 过渡金属自旋交叉突破：</strong>2026 年 10 月自旋分辨 AutoMeKin 联动 GFN2-xTB、DFT 与多参考诊断，成功无人值守定位 Fe(CO)₅ 与 Tp-Fe(II) 最小能量交叉点（MECP），但在复杂 Fe(I) 体系上仍具挑战。',
+          '<strong>非均相与酶动态催化：</strong>MLIP 打破“静态刚性晶面”假设，捕获氨分解中亚氨基锂表面动态演化及偶氮苯 6 个数量级加速光动力学筛选；酶催化结合量子团簇模型与 ML/MM（500× 加速）解析对映选择性。'
+        ]
+      },
+      materials: {
+        title: '卤化物钙钛矿稳定性与工业腐蚀防护工程',
+        bullets: [
+          '<strong>钙钛矿局域对称性破缺：</strong>精细模拟揭示局域八面体倾转角超过 42° 会拉长 Pb–Br 键、减弱轨道重叠并形成动态载流子阻挡层；前驱体反应焓（MAPbI₃ 约 -0.1 eV vs MAPbCl₃ -0.7 eV）定量解释碘基热/光不稳定性及三阳离子构型熵锁定机制。',
+          '<strong>2026 极简几何描述符：</strong>无需逐一执行昂贵自洽计算，仅凭 B–X–B′ 键角畸变即可追踪合金稳定性、凭平均 B–X 键长预测带隙位移。',
+          '<strong>腐蚀防护学界纠偏（Kokalj 警示）：</strong>常见“孤立分子 HOMO–LUMO 能隙 + Fe(110) 吸附”流程中，气相轨道参数与真实金属化学吸附强度并无必然因果，必须结合显式周期性表面 DFT 吸附能与界面溶剂竞争效应。'
+        ]
+      }
+    };
+
+    const scenarios = {
+      organic: {
+        title: '情景 A：常规闭壳层有机与主族反应（立体选择性 / 反应能垒）',
+        steps: [
+          { step: '第 1 步 · 全局构象采样', tool: 'GFN2-xTB + CREST 或 ORCA 6.0 GOAT', note: '遍历柔性二面角与非共价二聚体构象系综；若需快速初筛键解离能可测试 g-xTB//GFN2-xTB。' },
+          { step: '第 2 步 · 几何优化与热力学频率', tool: 'r²SCAN-3c 或 ωB97X-D4 / def2-TZVP', note: '摒弃无色散校正 B3LYP；确认过渡态有且仅有一个虚频并执行准谐振子（QRRHO）低频熵校正。' },
+          { step: '第 3 步 · 单点电子能金标准精修', tool: 'ωB97M-V 或 LNO-CCSD(T)/CBS', note: '对决定选择性的关键决速步执行“双管齐下（double-barreling）”CBS 外推，将能量误差压至 <1 kcal/mol。' },
+          { step: '第 4 步 · 溶液环境校正', tool: 'ORCA SOLVATOR 显式微溶剂化 + SMD/COSMO-RS', note: '若涉及氢键或质子转移，务必显式放置 1–3 个溶剂分子桥接过渡态。' }
+        ]
+      },
+      metal: {
+        title: '情景 B：过渡金属均相催化与双自由基体系（强静态相关风险）',
+        steps: [
+          { step: '第 1 步 · 多自旋态构象初筛', tool: 'GFN2-xTB / g-xTB + 自旋分辨 AutoMeKin', note: '同时扫描低自旋、中自旋与高自旋势能面，警惕两态反应性与自旋交叉决速步。' },
+          { step: '第 2 步 · 前置多参考态诊断防线', tool: 'T1/D1 诊断 + autoCAS 单轨道纠缠熵 Zs(1)', note: '严禁跳过诊断直接信奉单参考 DFT！交叉核验强相关活性轨道数。' },
+          { step: '第 3 步 · 电子结构精修分流', tool: '单参考稳健选 LNO-CCSD(T)；强相关选 DMRG-NEVPT2 / COF26', note: '中等静态相关下 LNO-CCSD(T) 显著比 DLPNO 更稳健；强多参考体系切换自动化 CASSCF/MC-PDFT。' },
+          { step: '第 4 步 · 最小能量交叉点 (MECP) 定位', tool: 'ORCA 6.0 MECP 优化器 + 自旋—轨道耦合 (SOC)', note: '定量评估自旋翻转概率与非绝热跃迁对表观活化能的修正。' }
+        ]
+      },
+      photo: {
+        title: '情景 C：电子激发态、荧光/磷光光谱与超快光化学反应',
+        steps: [
+          { step: '第 1 步 · 基态 Wigner 零点能采样', tool: 'r²SCAN-3c 频率 + Wigner 分布初始核坐标/动量生成', note: '超越单一 Franck–Condon 垂直点，捕获振动耦合对吸收带展宽的贡献。' },
+          { step: '第 2 步 · 激发态方法基准核验', tool: '对标 QUESTDB · 优选 ADC(2) / CC2 / COF26 / CASPT2', note: '规避常规 TD-DFT 在电荷转移态、双激发态及 S₁/S₀ 锥形交叉拓扑上的固有失真。' },
+          { step: '第 3 步 · 非绝热面跳跃动力学', tool: 'SHARC v3.0（0.5 fs 步长 + 局域透热化 + 退相干校正）', note: '实时追踪飞秒级内转换（IC）与自旋—轨道耦合驱动的系间窜越（ISC）分支比。' },
+          { step: '第 4 步 · 生物/溶液发色团环境嵌入', tool: '极化嵌入 QM/AMOEBA 或 QM/FQFμ', note: '引入双向诱导偶极极化，准确复现复杂蛋白口袋或极性溶剂中的溶剂化显色位移。' }
+        ]
+      },
+      bio: {
+        title: '情景 D：酶催化反应、带电离子溶剂化与药物结合自由能',
+        steps: [
+          { step: '第 1 步 · 离子溶剂化与 pKa 避坑', tool: '显式第一溶剂壳层（SOLVATOR）+ 极化力场', note: '纯 SMD 对阴离子水合自由能 MAE 高达 8.92 kcal/mol，带电体系严禁依赖纯连续介质模型。' },
+          { step: '第 2 步 · 混合 ML/MM 加速采样', tool: 'ASH / CHARMM + 微调版 OMol25/MACE + Δ-ML', note: '在保持亚 kcal/mol 自由能精度的同时实现约 500× 加速，克服传统 DFT/MM 采样不足。' },
+          { step: '第 3 步 · 长程静电与势能面软化核查', tool: '验证 >6 Å 长程截断误差 + 补充过渡态构型微调', note: '防范 uMLIP 截断半径外误差骤增及高能反应垒被系统性低估（PES 软化）。' },
+          { step: '第 4 步 · 药物先导优化自由能漏斗', tool: '主动学习 + RBFE/FEP+（同系物）或 ABFE（骨架跃迁）', note: '大基团变更（>6 重原子）或电荷改变时切勿硬套 RBFE，结合 FMO-MP2 解析残基贡献。' }
+        ]
+      }
+    };
+
+    let gmtknChartInstance = null;
+    function renderGmtknChart(filter = 'all') {
+      const filtered = filter === 'all' ? gmtknDataset : gmtknDataset.filter(d => d.cat === filter);
+      const ctx = document.getElementById('gmtknChart').getContext('2d');
+      if (gmtknChartInstance) gmtknChartInstance.destroy();
+      gmtknChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: filtered.map(d => wrapLabel(d.name, 16)),
+          datasets: [{
+            label: 'GMTKN55 WTMAD-2 (kcal/mol)',
+            data: filtered.map(d => d.val),
+            backgroundColor: filtered.map(d => d.color),
+            borderRadius: 6,
+            barThickness: 28
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => wrapLabel(filtered[ctx.dataIndex].note, 26)
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: filter === 'high' ? 5 : 28,
+              title: { display: true, text: 'WTMAD-2 加权平均绝对偏差 (kcal/mol)', font: { size: 11 } },
+              grid: { color: '#e7e5e4' }
+            },
+            y: {
+              ticks: { font: { size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderMethodPillars() {
+      const container = document.getElementById('methodPillarList');
+      container.innerHTML = methodPillars.map((p, idx) => `
+        <div class="rounded-xl border border-stone-200 bg-stone-50 overflow-hidden">
+          <button type="button" class="pillar-toggle w-full text-left px-4 py-3 flex items-center justify-between gap-2 hover:bg-stone-100 transition" data-idx="${idx}">
+            <div>
+              <div class="font-bold text-stone-900 text-xs sm:text-sm">${p.title}</div>
+              <div class="text-[11px] text-teal-800 font-medium mt-0.5">${p.tag}</div>
+            </div>
+            <span class="text-xs font-bold text-stone-500 px-2 py-0.5 rounded bg-white border border-stone-200">详情 ▾</span>
+          </button>
+          <div class="pillar-body ${idx === 1 ? '' : 'hidden'} px-4 pb-3.5 pt-1 text-xs text-stone-600 border-t border-stone-200/80 bg-white space-y-1.5 leading-relaxed">
+            <p class="text-stone-800 font-medium">${p.summary}</p>
+            <p>${p.detail}</p>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.pillar-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          body.classList.toggle('hidden');
+        });
+      });
+    }
+
+    function renderSoftwareCard(id) {
+      const item = softwareData.find(s => s.id === id) || softwareData[0];
+      document.querySelectorAll('.sw-tab-btn').forEach(b => {
+        const active = b.dataset.sw === item.id;
+        b.className = active
+          ? 'sw-tab-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-teal-800 text-white'
+          : 'sw-tab-btn px-2.5 py-1 text-xs font-medium rounded-md bg-stone-100 text-stone-700 hover:bg-stone-200';
+      });
+      document.getElementById('softwareCardDisplay').innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div>
+              <h4 class="text-lg font-bold text-teal-950">${item.name}</h4>
+              <p class="text-xs text-stone-500 mt-0.5">${item.role}</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-100 text-teal-900">2024–2026 核心栈</span>
+          </div>
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-stone-700">
+            ${item.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-teal-700 font-bold">▪</span><span>${h}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-600 bg-white p-3 rounded-lg">
+          <strong class="text-stone-900">典型适用场景：</strong>${item.useCase}
+        </div>
+      `;
+    }
+
+    let aiChartInstance = null;
+    function renderAiPhysicsChart(mode = 'distance') {
+      const ctx = document.getElementById('aiPhysicsChart').getContext('2d');
+      if (aiChartInstance) aiChartInstance.destroy();
+      const caption = document.getElementById('aiChartCaption');
+
+      if (mode === 'distance') {
+        caption.innerHTML = '<strong>长程物理短板诊断：</strong>绝大多数 MLIP 仅在 ~6 Å 截断半径内聚合局域环境且缺乏显式电荷/自旋物理。OMol25 官方测试显示 <strong>UMA-S-1.1</strong> 短程误差仅 0.47 kcal/mol，但长程区间骤增近 10 倍至 <strong>4.49 kcal/mol</strong>。';
+        aiChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['短程相互作用 (<6 Å)', '长程相互作用 (>6 Å 截断外)'],
+            datasets: [{
+              label: 'UMA-S-1.1 能量 MAE (kcal/mol)',
+              data: [0.47, 4.49],
+              backgroundColor: ['#0d9488', '#dc2626'],
+              borderRadius: 8,
+              barThickness: 54
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, title: { display: true, text: '能量 MAE (kcal/mol)', font: { size: 11 } }, grid: { color: '#e7e5e4' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      } else {
+        caption.innerHTML = '<strong>域反转现象（Rowan 2025.09 基准）：</strong>在有机分子（主族）电子亲和能测试中模型规模越大越准（UMA-M 0.088 V &lt; UMA-S 0.141 V &lt; eSEN-S 0.160 V），但迁移至过渡金属配合物时发生<strong>域反转</strong>（UMA-S 0.145 V 反超 UMA-M 0.167 V）。';
+        aiChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['eSEN-S', 'UMA-S', 'UMA-M'],
+            datasets: [
+              {
+                label: '有机分子电子亲和能 MAE (V)',
+                data: [0.160, 0.141, 0.088],
+                backgroundColor: '#0f766e',
+                borderRadius: 6
+              },
+              {
+                label: '金属配合物电子亲和能 MAE (V)',
+                data: [0.185, 0.145, 0.167],
+                backgroundColor: '#d97706',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, title: { display: true, text: '电子亲和能 MAE (V)', font: { size: 11 } }, grid: { color: '#e7e5e4' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderDbTable(domain = 'all') {
+      const list = domain === 'all' ? dbRecords : dbRecords.filter(d => d.domain === domain);
+      document.getElementById('dbTableBody').innerHTML = list.map(d => `
+        <tr class="hover:bg-stone-50">
+          <td class="px-3 py-2.5 font-semibold text-stone-900 align-top">${d.name}</td>
+          <td class="px-3 py-2.5 text-teal-900 align-top">${d.scale}</td>
+          <td class="px-3 py-2.5 text-stone-600 align-top leading-relaxed">${d.risk}</td>
+        </tr>
+      `).join('');
+    }
+
+    let industryChartInstance = null;
+    function renderIndustryChart(mode = 'solvation') {
+      const ctx = document.getElementById('industryErrorChart').getContext('2d');
+      if (industryChartInstance) industryChartInstance.destroy();
+      const note = document.getElementById('indChartNote');
+
+      if (mode === 'solvation') {
+        note.innerHTML = '<strong>隐式溶剂对带电离子的系统性失灵：</strong>在 MNSol 水合自由能基准上，SMD/DFT 对中性分子 MAE 为 1.15 kcal/mol，但对阳离子恶化至 3.76 kcal/mol，对阴离子更飙升至 <strong>8.92 kcal/mol</strong>（系统性低估阴离子水合稳定作用）；2026 基准亦测得阳/阴离子 MAE 为 4.79 与 5.49 kcal/mol。';
+        industryChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['中性分子 (389种)', '阳离子 (59种)', '阴离子 (80种)', 'COSMO-RS 离子整体'],
+            datasets: [{
+              label: '溶剂化自由能 MAE (kcal/mol)',
+              data: [1.15, 3.76, 8.92, 8.36],
+              backgroundColor: ['#0d9488', '#f59e0b', '#dc2626', '#b45309'],
+              borderRadius: 6,
+              barThickness: 36
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, title: { display: true, text: '水合/溶剂化自由能 MAE (kcal/mol)', font: { size: 11 } }, grid: { color: '#e7e5e4' } },
+              x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+            }
+          }
+        });
+      } else {
+        note.innerHTML = '<strong>制药结合自由能方法精度—算力对照：</strong>仅同系物微扰下的炼金术 RBFE/FEP+（100–200 ns GPU）能逼近 1 kcal/mol 工业阈值；MM-GBSA/PBSA 误差通常达 2–4+ kcal/mol，仅适用于粗筛排序。';
+        industryChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              wrapLabel('RBFE / FEP+ (同系物系列)', 14),
+              wrapLabel('ABFE (骨架跃迁/跨系列)', 14),
+              wrapLabel('MM-GBSA / PBSA (终点法粗筛)', 14)
+            ],
+            datasets: [
+              {
+                label: '典型误差下限 (kcal/mol)',
+                data: [0.8, 1.0, 2.0],
+                backgroundColor: '#0d9488',
+                borderRadius: 6
+              },
+              {
+                label: '典型误差上限 (kcal/mol)',
+                data: [1.2, 2.0, 4.5],
+                backgroundColor: '#d97706',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, title: { display: true, text: '结合自由能典型误差区间 (kcal/mol)', font: { size: 11 } }, grid: { color: '#e7e5e4' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderDomainPanel(key = 'pharma') {
+      const panel = domainPanels[key];
+      document.querySelectorAll('.domain-tab-btn').forEach(b => {
+        const active = b.dataset.domainTab === key;
+        b.className = active
+          ? 'domain-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-800 text-white'
+          : 'domain-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200';
+      });
+      document.getElementById('domainPanelContent').innerHTML = `
+        <h4 class="font-bold text-stone-900 text-base border-b border-stone-200 pb-2.5">${panel.title}</h4>
+        <ul class="space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed pt-1">
+          ${panel.bullets.map(item => `<li class="flex items-start gap-2.5"><span class="text-teal-800 font-bold mt-0.5">▸</span><span>${item}</span></li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function renderCarbonChart() {
+      const ctx = document.getElementById('carbonChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            wrapLabel('7年电力运行排放 (376,992 t)', 16),
+            wrapLabel('硬件制造隐含排放 (142,761 t)', 16)
+          ],
+          datasets: [{
+            data: [376992, 142761],
+            backgroundColor: ['#0f766e', '#d97706'],
+            borderWidth: 2,
+            borderColor: '#fafaf9'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.label}: ${ctx.raw.toLocaleString()} 吨 CO₂e (${((ctx.raw / 519753) * 100).toFixed(1)}%)`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderScenarioOutput(key = 'organic') {
+      const sc = scenarios[key];
+      document.querySelectorAll('.scenario-btn').forEach(b => {
+        const active = b.dataset.scenario === key;
+        b.className = active
+          ? 'scenario-btn text-left p-4 rounded-xl border-2 border-teal-800 bg-teal-50/70 transition'
+          : 'scenario-btn text-left p-4 rounded-xl border border-stone-200 bg-stone-50 hover:border-teal-600 transition';
+      });
+      document.getElementById('scenarioOutput').innerHTML = `
+        <h3 class="font-bold text-stone-900 text-base mb-4">${sc.title}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${sc.steps.map(s => `
+            <div class="bg-white rounded-xl border border-stone-200 p-4 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900 mb-2">${s.step}</span>
+                <div class="font-bold text-stone-900 text-xs sm:text-sm mb-1.5">${s.tool}</div>
+                <p class="text-xs text-stone-600 leading-relaxed">${s.note}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGmtknChart('all');
+      renderMethodPillars();
+
+      document.querySelectorAll('.ladder-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ladder-btn').forEach(b => {
+            b.className = 'ladder-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-stone-700 hover:bg-stone-100';
+          });
+          btn.className = 'ladder-btn px-2.5 py-1 text-xs font-medium rounded-md bg-teal-800 text-white';
+          renderGmtknChart(btn.dataset.ladderFilter);
+        });
+      });
+
+      document.getElementById('layerDetailBox').innerHTML = layerDetails.core;
+      document.querySelectorAll('.layer-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.layer-card').forEach(c => {
+            c.className = 'layer-card w-full text-left p-3.5 rounded-lg border border-stone-300 bg-white hover:border-teal-600 transition';
+          });
+          card.className = 'layer-card w-full text-left p-3.5 rounded-lg border-2 border-teal-700 bg-teal-50/70 transition';
+          document.getElementById('layerDetailBox').innerHTML = layerDetails[card.dataset.layer];
+        });
+      });
+
+      const swTabs = document.getElementById('softwareTabs');
+      swTabs.innerHTML = softwareData.map(s => `<button type="button" data-sw="${s.id}" class="sw-tab-btn px-2.5 py-1 text-xs font-medium rounded-md bg-stone-100 text-stone-700">${s.name.split(' ')[0]}</button>`).join('');
+      swTabs.querySelectorAll('.sw-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderSoftwareCard(btn.dataset.sw));
+      });
+      renderSoftwareCard('orca');
+
+      renderAiPhysicsChart('distance');
+      document.querySelectorAll('.ai-chart-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ai-chart-btn').forEach(b => {
+            b.className = 'ai-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-stone-700 hover:bg-stone-100';
+          });
+          btn.className = 'ai-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-teal-800 text-white';
+          renderAiPhysicsChart(btn.dataset.aiChart);
+        });
+      });
+
+      renderDbTable('all');
+      document.getElementById('dbDomainFilter').addEventListener('change', (e) => renderDbTable(e.target.value));
+
+      renderIndustryChart('solvation');
+      document.querySelectorAll('.ind-chart-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ind-chart-btn').forEach(b => {
+            b.className = 'ind-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white border border-stone-300 text-stone-700 hover:bg-stone-100';
+          });
+          btn.className = 'ind-chart-btn px-2.5 py-1 text-xs font-medium rounded-md bg-teal-800 text-white';
+          renderIndustryChart(btn.dataset.indChart);
+        });
+      });
+
+      renderDomainPanel('pharma');
+      document.querySelectorAll('.domain-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderDomainPanel(btn.dataset.domainTab));
+      });
+
+      renderCarbonChart();
+
+      renderScenarioOutput('organic');
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderScenarioOutput(btn.dataset.scenario));
+      });
+    });
+  </script>
+</body>
+</html>
